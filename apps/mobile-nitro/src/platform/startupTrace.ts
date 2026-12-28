@@ -74,6 +74,10 @@ export function markFirstThreadRowsSubmitted(): void {
   // The native list applies the rows it was given before the next frame.
   requestAnimationFrame(() => {
     markPerf("home-rows-loaded");
+    // TEMP launch trace: never merge.
+    void fetch(
+      `http://100.105.39.17:8765/launch?build=main&ms=${globalThis.performance.now()}`,
+    ).catch(() => {});
     firstThreadRowsLoaded = true;
     for (const listener of firstRowsLoadedListeners) listener();
     firstRowsLoadedListeners.clear();
